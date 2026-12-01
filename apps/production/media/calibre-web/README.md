@@ -15,11 +15,10 @@ On `${NFS_STORAGE_HOST_FAST}`, group `100`, mode `2770`:
 
 ## Agent access
 
-No API tokens. Agents use the `agent` user (Upload + Edit roles, no admin/delete). Creds: `nix-secrets/shared/calibre-web.enc.yaml` (`url`, `username`, `password`):
+No API tokens. Agents use the `agent` user (Upload + Edit roles, no admin/delete). Creds are in the [nix-secrets](https://github.com/abayomi185/nix-secrets) repo at `shared/calibre-web.enc.yaml` (`url`, `username`, `password`). Decrypt one value at a time with the age key from that repo's `.envrc`:
 
 ```sh
-export SOPS_AGE_KEY=$(ssh-to-age -i ~/.ssh/id_ed25519 -private-key)
-CW_PASS=$(sops decrypt --extract '["password"]' ~/nix-secrets/shared/calibre-web.enc.yaml)
+CW_PASS=$(sops decrypt --extract '["password"]' shared/calibre-web.enc.yaml)
 ```
 
 Web form endpoints only (session cookie + `csrf_token` from any page):
