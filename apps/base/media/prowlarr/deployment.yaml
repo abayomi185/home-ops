@@ -20,7 +20,7 @@ spec:
               value: "1001"
             - name: PGID
               value: "100"
-          image: ghcr.io/linuxserver/prowlarr:develop@sha256:e09b98ba80c95a801448b0aeff45d2a3286c363cff1ef62c6768d80dc1242ad9
+          image: ghcr.io/linuxserver/prowlarr:develop@sha256:e7824200b5b7c3e1c3c1ad1de0a7dd248ad202a98cb0000022e5ba1624a1f79c
           imagePullPolicy: IfNotPresent
           name: prowlarr
           ports:
