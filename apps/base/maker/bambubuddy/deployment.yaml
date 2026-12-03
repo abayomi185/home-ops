@@ -57,8 +57,29 @@ spec:
             - mountPath: /app/logs
               name: config-volume
               subPath: bambubuddy/logs
+        # Server-side slicing; Bambuddy defaults to localhost:3001 for Bambu Studio.
+        # No auth, so keep it pod-local (no Service/port exposure).
+        - env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3001" # 3000/3002 belong to Bambuddy's virtual printer
+          image: ghcr.io/maziggy/bambu-studio-api:bambuddy-1.3.2@sha256:c28c16d9e11e5d7c326e05f4fb30838e2d918e6a3c301feedbb321b56bcbf647
+          imagePullPolicy: IfNotPresent
+          name: bambu-studio-api
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 4Gi
+          volumeMounts:
+            - mountPath: /app/data
+              name: slicer-data
       hostname: bambubuddy
       volumes:
+        - name: slicer-data
+          emptyDir: {}
         - name: config-volume
           nfs:
             server: ${NFS_STORAGE_HOST_FAST}
