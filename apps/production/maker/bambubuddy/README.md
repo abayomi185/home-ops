@@ -20,7 +20,7 @@ Endpoints (`/api/v1`, full spec at `/openapi.json`):
 
 Gotchas:
 
-- Ask which spool/material to use. AMS slot metadata can be generic or wrong
+- Confirm the spool/material with a human before slicing
 - Don't slice with a local Bambu Studio CLI: results were poor. Use the sidecar, or ask for a `.gcode.3mf` exported from Bambu Studio
 - AMS feeds the left nozzle (slicer extruder 1). The right nozzle can't reach `x < 20.5`
 - Only clear the plate after a human confirms it is physically empty
