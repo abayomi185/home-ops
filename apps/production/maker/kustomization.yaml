@@ -5,3 +5,4 @@ resources:
   - ./traefik-secrets-reader.yaml
   # Flux Kustomizations
   - ./bambubuddy/ks.yaml
+  - ./solidcraft/ks.yaml
