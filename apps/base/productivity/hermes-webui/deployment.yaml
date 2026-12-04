@@ -35,7 +35,7 @@ spec:
               name: agent-source
       containers:
         - name: hermes-webui
-          image: ghcr.io/nesquena/hermes-webui:0.52.763@sha256:ee5c5506e5183d25c07a5ee152e731d903fef77ac9cfc59f242cdac2a351a77f
+          image: ghcr.io/nesquena/hermes-webui:0.52.770@sha256:638c09aea6affc052a26634671fd38fd66cecb5fc96f6a9e4406c8767c7333d0
           imagePullPolicy: IfNotPresent
           env:
             - name: PUID
