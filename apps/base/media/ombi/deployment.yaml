@@ -20,7 +20,7 @@ spec:
               value: "1001"
             - name: PGID
               value: "100"
-          image: lscr.io/linuxserver/ombi:latest@sha256:d72b80ed213650db5eb6dfeb7b35449007712948292bd981a4cd87965a73ccff
+          image: lscr.io/linuxserver/ombi:latest@sha256:4d4777739e51fff9ee6f8902380d962c68b5618320e04428482339be871de7ab
           imagePullPolicy: IfNotPresent
           name: ombi
           ports:
