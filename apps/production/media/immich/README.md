@@ -21,4 +21,4 @@
 
 ## Related notes
 
-- `docs/operations/2026-06-12-immich-storage-recovery.md`
+- [June 2026 storage recovery](../../../../docs/operations/2026-06-12-immich-storage-recovery.md)

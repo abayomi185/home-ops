@@ -56,7 +56,7 @@ home-ops/
   ```
 - Wildcard DNS `*.${DOMAIN}` → VPS, so no per-app DNS record needed
 - Currently public: `auth`, `chat`, `files`, `jellyfin`, `obsidian-couchdb`, `photos`
-- CrowdSec: opt a route in with middleware `crowdsec` (namespace `network-system`). See `docs/crowdsec.md`
+- CrowdSec: opt a route in with middleware `crowdsec` (namespace `network-system`). See `apps/production/network-system/crowdsec/README.md`
 
 ### Secret Management
 - Secrets MUST be SOPS-encrypted: `sops -e -i secret.sops.yaml`

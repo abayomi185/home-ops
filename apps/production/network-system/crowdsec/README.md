@@ -4,7 +4,7 @@ Blocks abusive IPs on public routes.
 
 - **Detection:** agents (DaemonSet, every node) parse Traefik access logs and Jellyfin logs, then report to the LAPI in `network-system`
 - **Blocking:** Traefik bouncer plugin, applied per route via the `crowdsec` middleware. It fails open if the LAPI is down
-- **Config:** `apps/production/network-system/crowdsec/configmap.yaml` (log sources, collections)
+- **Config:** [configmap.yaml](configmap.yaml) (log sources, collections)
 
 ## Protect an app
 
@@ -31,8 +31,8 @@ Public DNS is Cloudflare-proxied, so requests arrive from Cloudflare edge IPs. W
 These ranges rarely change: <https://www.cloudflare.com/ips>. A missed range is not harmful: those clients go undetected, but `cdn-whitelist` still prevents bans.
 
 Hand-copied in:
-- `apps/production/network-system/traefik/patch_deployment.yaml` (`trustedIPs`)
-- `apps/base/network-system/crowdsec/middleware.yaml`
+- [patch_deployment.yaml](../traefik/patch_deployment.yaml) (`trustedIPs`)
+- [middleware.yaml](../../../base/network-system/crowdsec/middleware.yaml)
 - Jellyfin `network.xml` (Dashboard → Networking → Known proxies)
 
 ## Useful commands
