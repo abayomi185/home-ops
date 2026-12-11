@@ -1,7 +1,9 @@
-For when the GitHub PAT used by Flux to access private repositories needs to be updated:
+# Rotate the Flux GitHub token
+
+Have the replacement token ready before removing the current credentials. Flux cannot fetch new revisions until you reconnect it.
 
 ```sh
 kubectl -n flux-system delete secret flux-system
 ```
 
-Bootstrap Flux again with the new token: [[./bootstrap.md]]
+[Bootstrap Flux again](bootstrap.md#connect-github) with the new token.

@@ -1,4 +1,6 @@
-To suspend a flux deployment, use the following command:
+# Pause and resume reconciliation
+
+Pause reconciliation for one Flux Kustomization. Existing pods keep running.
 
 ```sh
 # Replace "jellyfin-media-production" with the name of your kustomization
