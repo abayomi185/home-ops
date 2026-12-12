@@ -4,6 +4,9 @@ metadata:
   name: immich-database
 spec:
   instances: 1
+  # A single-instance PDB blocks every node drain. Storage is on NFS, so the
+  # pod can move; a drain just means a short DB restart.
+  enablePDB: false
 
   storage:
     size: 8Gi
