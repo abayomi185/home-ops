@@ -25,3 +25,4 @@ Gotchas:
 - AMS feeds the left nozzle (slicer extruder 1). The right nozzle can't reach `x < 20.5`
 - Only clear the plate after a human confirms it is physically empty
 - Queue with `vibration_cali: false` unless the printer was moved or its hardware changed
+- Virtual printer: bind IP `0.0.0.0` (pod IPs change; the UI dropdown only lists the current one, so set it with a logged-in session)
