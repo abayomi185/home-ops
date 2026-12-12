@@ -1,0 +1,47 @@
+# MediaMTX HLS previews on the NixOS video-recorder VM (nix-dotfiles).
+apiVersion: v1
+kind: Service
+metadata:
+  name: video-recorder
+spec:
+  type: ExternalName
+  externalName: video-recorder.internal.${DOMAIN}
+  ports:
+    - name: hls
+      port: 8888
+      protocol: TCP
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: video-recorder-lan
+spec:
+  ipAllowList:
+    # Native, infrastructure, main LAN, cluster backplane and WireGuard.
+    # Deliberately excludes the guest and IoT VLANs.
+    sourceRange:
+      - 10.1.1.0/24
+      - 10.1.5.0/24
+      - 10.1.10.0/24
+      - 10.0.7.0/24
+      - 10.13.13.0/24
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: video-recorder
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`video.local.${DOMAIN}`)
+      kind: Rule
+      middlewares:
+        - name: video-recorder-lan
+      services:
+        - name: video-recorder
+          port: 8888
+  tls:
+    certResolver: letsencrypt
+    domains:
+      - main: video.local.${DOMAIN}
