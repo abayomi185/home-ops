@@ -1,13 +1,17 @@
-# 🏡 Yomi’s home ops
+# home-ops
 
-My [photos](apps/production/media/immich/), [books](apps/production/media/calibre-web/) and [notes](apps/production/productivity/obsidian-couchdb/) live on a k3s cluster at home. Flux keeps it in sync with `main`.
+Manifests for the k3s cluster I run at home. Flux keeps it in sync with `main`,
+Kustomize handles the overlays and SOPS keeps the secrets encrypted in Git.
 
-## Movie night on `knode4` 🍿
+## Layout
 
-1. [Flux](clusters/homelab/flux/apps-ks.yaml) picks up the [production apps](apps/production/).
-2. Kustomize combines the [Jellyfin base](apps/base/media/jellyfin/) with [my home setup](apps/production/media/jellyfin/).
-3. [Jellyfin requests an Intel GPU](apps/production/media/jellyfin/patch_deployment.yaml) for hardware transcoding.
+- [`apps/base/`](apps/base/) — shared app configs
+- [`apps/production/`](apps/production/) — production overlays
+- [`clusters/homelab/`](clusters/homelab/) — Flux, cluster settings and alerts
 
-[Field notes & runbooks](docs/README.md) · [How I build the nodes →](https://github.com/abayomi185/nix-dotfiles/tree/main/hosts/knode)
+## Elsewhere
+
+- [Docs](docs/README.md) — app notes and runbooks
+- [nix-dotfiles](https://github.com/abayomi185/nix-dotfiles/tree/main/hosts/knode) — NixOS configs for the nodes
 
 Inspired by [onedr0p/home-ops](https://github.com/onedr0p/home-ops).
