@@ -19,3 +19,4 @@ resources:
   - ./radarr/ks.yaml
   - ./sonarr/ks.yaml
   - ./transmission/ks.yaml
+  - ./video-recorder/ks.yaml
