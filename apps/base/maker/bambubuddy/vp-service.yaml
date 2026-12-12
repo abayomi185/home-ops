@@ -15,6 +15,7 @@ spec:
     - { name: bind, port: 3000, protocol: TCP }
     - { name: bind-tls, port: 3002, protocol: TCP }
     - { name: mqtt, port: 8883, protocol: TCP }
+    - { name: camera, port: 322, protocol: TCP } # X2D camera stream (RTSPS), proxied by the VP
     # FTP passive ports: 10 per VP, VP id 1 -> 50000-50009
     - { name: ftp-pasv-00, port: 50000, protocol: TCP }
     - { name: ftp-pasv-01, port: 50001, protocol: TCP }
