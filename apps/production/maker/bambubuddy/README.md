@@ -26,3 +26,4 @@ Gotchas:
 - Only clear the plate after a human confirms it is physically empty
 - Queue with `vibration_cali: false` unless the printer was moved or its hardware changed
 - Virtual printer: bind IP `0.0.0.0` (pod IPs change; the UI dropdown only lists the current one, so set it with a logged-in session)
+- Slicer: add the VP by IP `10.1.5.97` with the X2D's access code. Append the CA (Settings → Virtual Printer → Slicer certificate) to `/Applications/BambuStudio.app/Contents/Resources/cert/printer.cer`; redo after every Bambu Studio update, otherwise connecting fails with `code=-1`
