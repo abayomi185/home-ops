@@ -12,6 +12,7 @@ resources:
   - ./send2ereader/ks.yaml
   - ./wayom/ks.yaml
   - ./hermes-agent/ks.yaml
+  - ./wyoming/ks.yaml
   - ./hermes-webui/ks.yaml
   - ./machine-learning/ks.yaml
   - ./home-assistant/ks.yaml
