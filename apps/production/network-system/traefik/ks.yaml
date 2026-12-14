@@ -28,6 +28,6 @@ spec:
   postBuild:
     substituteFrom:
       - kind: ConfigMap
-        name: cluster-settings
+        name: homelab-settings
       - kind: Secret
-        name: cluster-secrets
+        name: homelab-secrets
