@@ -4,5 +4,6 @@ resources:
   - ../../../base/network-system/traefik
   - ./secret.sops.yaml
   - ./service-public.yaml
+  - ./service-work.yaml
 patches:
   - path: ./patch_deployment.yaml

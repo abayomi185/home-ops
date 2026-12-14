@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./corda/namespace.yaml
+  - ./corda/traefik-secrets-reader.yaml
+  - ./corda/ks.yaml
+  - ./christian-story/namespace.yaml
+  - ./christian-story/traefik-secrets-reader.yaml
+  - ./christian-story/ks.yaml
+  - ./spaceweb/namespace.yaml
+  - ./spaceweb/traefik-secrets-reader.yaml
+  - ./spaceweb/ks.yaml

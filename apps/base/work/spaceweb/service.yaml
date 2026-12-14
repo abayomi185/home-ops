@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: spaceweb
+spec:
+  selector:
+    app.kubernetes.io/name: spaceweb
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http

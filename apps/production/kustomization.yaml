@@ -11,6 +11,7 @@ resources:
   - ./maker
   - ./network-system
   - ./productivity
+  - ./work
 labels:
   - pairs:
       env: production

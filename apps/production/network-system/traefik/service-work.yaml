@@ -1,0 +1,25 @@
+# Public ingress on the work VPS IP (YHLD-VPSR2).
+apiVersion: v1
+kind: Service
+metadata:
+  name: traefik-work
+  labels:
+    app.kubernetes.io/instance: traefik
+    app.kubernetes.io/name: traefik
+spec:
+  selector:
+    app.kubernetes.io/instance: traefik
+    app.kubernetes.io/name: traefik
+  type: NodePort
+  externalTrafficPolicy: Local
+  externalIPs:
+    - ${WORK_VPS_PUBLIC_IP}
+  ports:
+    - port: 80
+      name: web
+      targetPort: web
+      protocol: TCP
+    - port: 443
+      name: public
+      targetPort: 8444
+      protocol: TCP
