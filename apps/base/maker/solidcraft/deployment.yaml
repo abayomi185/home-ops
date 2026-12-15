@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         # Static nginx serving the WASM app; designs stay in each browser
-        - image: ghcr.io/tangency-labs/solidcraft-web:0.55.0@sha256:3281ada4568c351ae2507ae522cf68aca2843ca2b1f5807a019946cee9be6e71
+        - image: ghcr.io/tangency-labs/solidcraft-web:0.65.0@sha256:184e6c674dbfa8e6d13c5bfbcc77df42b09649eeb82577121bf0a82aa71d9927
           imagePullPolicy: IfNotPresent
           name: solidcraft
           ports:
