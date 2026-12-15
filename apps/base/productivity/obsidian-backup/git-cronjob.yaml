@@ -22,7 +22,7 @@ spec:
             fsGroup: 100 # deploy key readable via group (0440)
           containers:
             - name: git
-              image: alpine/git:2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
+              image: alpine/git:v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
               command: ["/bin/sh", "-c"]
               args:
                 - |
