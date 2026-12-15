@@ -21,9 +21,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Set up kubectl (ships kustomize)
-        uses: azure/setup-kubectl@v4
-
+      # kubectl (ships kustomize) is preinstalled on ubuntu-latest
       - name: Render overlays
         run: |
           set -euo pipefail
