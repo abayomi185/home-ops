@@ -12,9 +12,11 @@ spec:
       labels:
         app: *deploymentName
     spec:
+      imagePullSecrets:
+        - name: ghcr-pull-secret
       containers:
         - name: mote
-          image: ghcr.io/abayomi185/mote:latest # renovate: datasource=docker depName=ghcr.io/abayomi185/mote
+          image: ghcr.io/abayomi185/mote:latest@sha256:27fd9fb4c80b7a4b3270607f9c4999a8b2652dd1bd6c05f5ce8b766f3e849e67 # renovate: datasource=docker depName=ghcr.io/abayomi185/mote
           ports:
             - containerPort: 8080
               name: http
