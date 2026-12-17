@@ -15,7 +15,7 @@ spec:
         app: *deploymentName
     spec:
       containers:
-        - image: ghcr.io/open-webui/open-webui:main@sha256:e395a16445712837b23b3ac3a23b9c02040a06b0db9fb6a5b95e68893ee5ee6c
+        - image: ghcr.io/open-webui/open-webui:main@sha256:b238714030eb583760e1d0f33c62ca13d7a3b82c16bbb8e050c4b06cb7c2ed3b
           imagePullPolicy: IfNotPresent
           name: open-webui
           # Startup logs "Permission denied" copying static assets into the
