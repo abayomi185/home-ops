@@ -17,3 +17,4 @@ resources:
   - ./home-assistant/ks.yaml
   - ./obsidian-couchdb/ks.yaml
   - ./obsidian-backup/ks.yaml
+  - ./mote/ks.yaml
