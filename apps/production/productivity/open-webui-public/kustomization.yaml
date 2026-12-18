@@ -9,7 +9,7 @@ commonLabels:
   app: public-open-webui-deployment
 images:
   - name: ghcr.io/open-webui/open-webui
-    newTag: main@sha256:e395a16445712837b23b3ac3a23b9c02040a06b0db9fb6a5b95e68893ee5ee6c
+    newTag: main@sha256:b238714030eb583760e1d0f33c62ca13d7a3b82c16bbb8e050c4b06cb7c2ed3b
 patches:
   - path: ./patch_deployment.yaml
   - path: ./patch_service.yaml
