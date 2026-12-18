@@ -20,7 +20,7 @@ spec:
               value: "1001"
             - name: PGID
               value: "100"
-          image: lscr.io/linuxserver/jackett:latest@sha256:348514e4f7f2dedb0fedd8d2ddb5079c7e9e461bb3bc4c828b422cd8031dfb6c
+          image: lscr.io/linuxserver/jackett:latest@sha256:469e20253ef0951977417342d32cf8c117ad47b3562cda744df38ce7df9cbe94
           imagePullPolicy: IfNotPresent
           name: jackett
           ports:
