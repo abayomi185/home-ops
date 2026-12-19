@@ -16,7 +16,7 @@ clusters/homelab/
 │   └── kustomization.yaml   # References above two files
 ├── configs/                 # Cluster settings & secrets
 │   ├── kustomization.yaml
-│   └── cluster-secrets.sops.yaml
+│   └── homelab-secrets.sops.yaml
 ├── alerts/                  # Alerting configuration
 │   └── discord/
 │       ├── kustomization.yaml
