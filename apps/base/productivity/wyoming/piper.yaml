@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &deploymentName wyoming-piper-deployment
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: *deploymentName
+  template:
+    metadata:
+      labels:
+        app: *deploymentName
+    spec:
+      containers:
+        - image: rhasspy/wyoming-piper:2.5.6@sha256:a86442a16da39a9d791953905ca15957a577fcb5fb3b3fcf61bdb2a3ef8e790f
+          imagePullPolicy: IfNotPresent
+          name: piper
+          args:
+            - --voice
+            - en_GB-alba-medium
+          ports:
+            - containerPort: 10200
+              name: wyoming
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /data
+              name: config-data
+              subPath: wyoming/piper
+      volumes:
+        - name: config-data
+          nfs:
+            server: ${NFS_STORAGE_HOST_FAST}
+            path: ${NFS_STORAGE_CONFIG_DATA_PATH}
