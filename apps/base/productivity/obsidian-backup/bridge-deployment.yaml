@@ -21,7 +21,7 @@ spec:
         runAsGroup: 100
       initContainers:
         - name: fetch-source
-          image: alpine/git:v2.56.1@sha256:af4922c521d27bb75cb34e3c88c763134fec1d454a8e1f857a17558f5ea52fb1
+          image: alpine/git:v2.56.1@sha256:9715cfe170c5ace9f686bf65e325bca30296b8ad7ba20a910e4db2df17a224d5
           env:
             - name: BRIDGE_COMMIT
               value: 1c252305bbddcacd200b8560d3bb786afe0906e9
