@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: calibre-web
-          image: linuxserver/calibre-web:latest@sha256:39dd1ddce2d6f680abeaa5377c734fb0c13b3632778eeca4a37e94806c5d8f3a
+          image: linuxserver/calibre-web:latest@sha256:280408b88e21b7ea835ab8b2840ac042fe82b22dfa06623439dafe1c88ead430
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
