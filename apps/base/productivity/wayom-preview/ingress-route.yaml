@@ -1,0 +1,17 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: wayom-preview
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`wayom-preview.local.${DOMAIN}`)
+      kind: Rule
+      middlewares:
+        - name: wayom-preview-lan
+      services:
+        - name: wayom-preview-service
+          port: 3080
+  tls:
+    certResolver: letsencrypt
