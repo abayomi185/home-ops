@@ -15,6 +15,8 @@ before merging. To update, change the shared image anchor after a successful bui
 - Check `/api/ready`, sign in and confirm the empty state before selecting
   **Import from Lunch Flow**. There is no automatic import. The preview uses
   the existing Lunch Flow key and GHCR pull secret. It has no legacy DB URL.
+  Before removing the legacy Flux workload, move these shared secrets to a
+  separate owner and update the preview dependency in `ks.yaml`.
 
 ```sh
 kubectl -n flux-system get kustomization wayom-preview-productivity-production
