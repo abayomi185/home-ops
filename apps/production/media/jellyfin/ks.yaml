@@ -15,12 +15,12 @@ spec:
   retryInterval: 1m
   timeout: 5m
   dependsOn:
-    - name: cluster-configs
+    - name: homelab-configs
     - name: intel-device-plugin-production
     - name: node-feature-discovery-rules-production
   postBuild:
     substituteFrom:
       - kind: ConfigMap
-        name: cluster-settings
+        name: homelab-settings
       - kind: Secret
-        name: cluster-secrets
+        name: homelab-secrets

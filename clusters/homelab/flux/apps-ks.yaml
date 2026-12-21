@@ -1,7 +1,7 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: cluster-apps
+  name: homelab-apps
   namespace: flux-system
 spec:
   interval: 10m0s
@@ -17,10 +17,10 @@ spec:
     secretRef:
       name: sops-age
   dependsOn:
-    - name: cluster-configs
+    - name: homelab-configs
   postBuild:
     substituteFrom:
       - kind: ConfigMap
-        name: cluster-settings
+        name: homelab-settings
       - kind: Secret
-        name: cluster-secrets
+        name: homelab-secrets

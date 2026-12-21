@@ -7,5 +7,5 @@ spec:
   type: discord
   channel: kubernetes
   secretRef:
-    # Use the secret from cluster-secrets
+    # Use the secret from homelab-secrets
     name: discord-alert-provider-secret

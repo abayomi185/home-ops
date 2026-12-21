@@ -15,10 +15,10 @@ spec:
   retryInterval: 1m
   timeout: 5m
   dependsOn:
-    - name: cluster-configs
+    - name: homelab-configs
   postBuild:
     substituteFrom:
       - kind: ConfigMap
-        name: cluster-settings
+        name: homelab-settings
       - kind: Secret
-        name: cluster-secrets
+        name: homelab-secrets
