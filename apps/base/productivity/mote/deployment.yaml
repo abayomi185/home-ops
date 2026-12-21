@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &deploymentName mote-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: *deploymentName
+  template:
+    metadata:
+      labels:
+        app: *deploymentName
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      containers:
+        - name: mote
+          image: ghcr.io/abayomi185/mote:latest@sha256:27fd9fb4c80b7a4b3270607f9c4999a8b2652dd1bd6c05f5ce8b766f3e849e67 # renovate: datasource=docker depName=ghcr.io/abayomi185/mote
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: HERMES_URL
+              value: http://hermes-agent-service:8642
+            - name: HERMES_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: hermes-agent-secrets
+                  key: API_SERVER_KEY
+            - name: TRANSCRIBE_URL
+              value: http://llm:9000/v1
+            - name: MOTE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: mote-secrets
+                  key: MOTE_TOKEN
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
