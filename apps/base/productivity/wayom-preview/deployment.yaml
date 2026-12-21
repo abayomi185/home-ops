@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: migrate
-          image: &image ghcr.io/abayomi185/wayom:dashboard-7d3751ca8b98c0d151e2101bdc179bd80279f4b0
+          image: &image ghcr.io/abayomi185/wayom:dashboard-c9a3b781bd609ae197f219b7879849fbf4fc2d33
           args: ["migrate"]
           securityContext: &restricted
             allowPrivilegeEscalation: false

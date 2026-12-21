@@ -39,7 +39,7 @@ environment. The Compose client is independent.
 ## Local Compose
 
 The `wayom-compose` callback is `https://localhost:3080/auth/authelia/callback`.
-For a fresh local checkout use Wayom's dashboard environment example.
+For a fresh local checkout use Wayom's `wayom-service/.env.example`.
 The encrypted [Compose client secret](compose.sops.yaml) is for local use
 only and is excluded from Kustomize. Use its `stringData.oidc_client_secret`,
 the preview's `owner_sub`, issuer `https://auth.yomitosh.media`, and the same
