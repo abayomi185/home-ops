@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: &app wayom-preview-deployment
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: *app
+  template:
+    metadata:
+      labels:
+        app: *app
+    spec:
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: wait-for-db
+          image: postgres:17-alpine
+          command: ["sh", "-ec", "until pg_isready -h wayom-preview-db -U wayom -d wayom; do sleep 2; done"]
+          securityContext:
+            runAsUser: 70
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+        - name: migrate
+          image: &image ghcr.io/abayomi185/wayom:dashboard-b930950089259d0b6a11604af3f252bbdfbcbc19
+          args: ["migrate"]
+          securityContext: &restricted
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - &database
+              name: WAYOM_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: wayom-preview-secrets
+                  key: database_url
+      containers:
+        - name: wayom
+          image: *image
+          securityContext: *restricted
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          ports:
+            - name: http
+              containerPort: 3080
+          env:
+            - *database
+            - name: WAYOM_ORIGIN
+              value: https://wayom-preview.local.${DOMAIN}
+            - name: AUTHELIA_ISSUER
+              value: https://auth.${DOMAIN}
+            - name: AUTHELIA_CLIENT_ID
+              value: wayom-preview
+            - name: AUTHELIA_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: wayom-preview-secrets
+                  key: oidc_client_secret
+            - name: AUTHELIA_OWNER_SUB
+              valueFrom:
+                secretKeyRef:
+                  name: wayom-preview-secrets
+                  key: owner_sub
+            - name: LUNCH_FLOW_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: wayom-secrets
+                  key: lunch_flow_api_key
+          readinessProbe:
+            httpGet:
+              path: /api/ready
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 20

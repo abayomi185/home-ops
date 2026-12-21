@@ -11,6 +11,8 @@ spec:
       app: *deploymentName
   template:
     metadata:
+      annotations:
+        oidc-clients-revision: "wayom-preview-v1"
       labels:
         app: *deploymentName
     spec:
