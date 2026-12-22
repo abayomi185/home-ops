@@ -7,16 +7,14 @@ resources:
   # - ./audiobookshelf/ks.yaml # pvc not available
   - ./bazarr/ks.yaml
   - ./calibre-web/ks.yaml
-  - ./doplarr/ks.yaml
   - ./immich/ks.yaml
   - ./jackett/ks.yaml
   - ./jellyfin/ks.yaml
   - ./lidarr/ks.yaml
-  - ./ombi/ks.yaml
-  # - ./overseerr/ks.yaml
   - ./prowlarr/ks.yaml
   # - ./readarr/ks.yaml # Project retired [Readarr/Readarr]
   - ./radarr/ks.yaml
+  - ./seerr/ks.yaml
   - ./sonarr/ks.yaml
   - ./transmission/ks.yaml
   - ./video-recorder/ks.yaml
