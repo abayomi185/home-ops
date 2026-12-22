@@ -7,7 +7,8 @@ This is the full dashboard service from [Wayom](https://github.com/abayomi185/wa
 Each Wayom main build deploys itself. CI pushes the `ghcr.io/abayomi185/wayom:preview`
 artifact, a ConfigMap naming the image tag, and [release.yaml](release.yaml) applies it.
 The change restarts this app's Flux Kustomization, which runs migrations and rolls the pod.
-The artifact's service account can write only that ConfigMap.
+The artifact's service account can write only that ConfigMap, and an admission policy
+rejects anything in it but a `dashboard-<commit SHA>` tag.
 
 To pin a version, set the tag in the
 [deployment](../../../base/productivity/wayom-preview/deployment.yaml) in place of

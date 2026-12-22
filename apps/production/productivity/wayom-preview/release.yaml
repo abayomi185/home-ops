@@ -62,3 +62,35 @@ subjects:
   - kind: ServiceAccount
     name: wayom-preview-release
     namespace: flux-system
+---
+# The tag is substituted into the deployment, so accept nothing but a tag.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: wayom-preview-release
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: flux-system
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["configmaps"]
+        resourceNames: ["wayom-preview-release"]
+  validations:
+    - expression: >-
+        !has(object.binaryData) && has(object.data) && object.data.size() == 1 &&
+        'WAYOM_PREVIEW_TAG' in object.data &&
+        object.data['WAYOM_PREVIEW_TAG'].matches('^dashboard-[0-9a-f]{40}$')
+      message: Expected only WAYOM_PREVIEW_TAG, as dashboard-<commit SHA>
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: wayom-preview-release
+spec:
+  policyName: wayom-preview-release
+  validationActions: ["Deny"]
