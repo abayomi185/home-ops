@@ -1,9 +1,21 @@
 # Wayom preview
 
-This is the full dashboard service from [Wayom PR 20](https://github.com/abayomi185/wayom-rs/pull/20).
-Wait for its Dashboard preview workflow to publish the exact `dashboard-<commit SHA>`
-tag in the [deployment](../../../base/productivity/wayom-preview/deployment.yaml)
-before merging. To update, change the shared image anchor after a successful build.
+This is the full dashboard service from [Wayom](https://github.com/abayomi185/wayom-rs).
+
+## Releases
+
+Each Wayom main build deploys itself. CI pushes the `ghcr.io/abayomi185/wayom:preview`
+artifact, a ConfigMap naming the image tag, and [release.yaml](release.yaml) applies it.
+The change restarts this app's Flux Kustomization, which runs migrations and rolls the pod.
+The artifact's service account can write only that ConfigMap.
+
+To pin a version, set the tag in the
+[deployment](../../../base/productivity/wayom-preview/deployment.yaml) in place of
+`${WAYOM_PREVIEW_TAG}`. To see what is running:
+
+```sh
+kubectl -n flux-system get configmap wayom-preview-release -o jsonpath='{.data.WAYOM_PREVIEW_TAG}'
+```
 
 ## Access and verification
 

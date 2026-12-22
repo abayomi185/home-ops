@@ -12,6 +12,7 @@ resources:
   - ./send2ereader/ks.yaml
   - ./wayom/ks.yaml
   - ./wayom-preview/ks.yaml
+  - ./wayom-preview/release.yaml
   - ./hermes-agent/ks.yaml
   - ./hermes-webui/ks.yaml
   - ./machine-learning/ks.yaml
