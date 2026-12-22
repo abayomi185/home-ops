@@ -1,11 +1,11 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: ombi-media
+  name: seerr-media
   namespace: flux-system
 spec:
   targetNamespace: media
-  path: ./apps/production/media/ombi
+  path: ./apps/production/media/seerr
   prune: true
   wait: false
   sourceRef:

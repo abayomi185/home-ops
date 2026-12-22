@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: ombi-service
+  name: seerr-service
 spec:
   selector:
-    app: ombi-deployment
+    app: seerr-deployment
   ports:
   - name: http
-    port: 3579
-    targetPort: 3579
+    port: 5055
+    targetPort: 5055
     protocol: TCP
