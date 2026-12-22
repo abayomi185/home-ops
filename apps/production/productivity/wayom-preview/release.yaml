@@ -1,0 +1,96 @@
+---
+# Wayom's CI publishes a ConfigMap naming the image tag to run. Flux applies it here
+# and ks.yaml substitutes the tag. Names below carry the overlay's -production suffix.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: wayom-preview-release
+  namespace: productivity
+spec:
+  interval: 2m
+  url: oci://ghcr.io/abayomi185/wayom
+  ref:
+    tag: preview
+  secretRef:
+    name: ghcr-pull-secret
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: wayom-preview-release
+  namespace: flux-system
+spec:
+  serviceAccountName: wayom-preview-release-production
+  targetNamespace: flux-system
+  path: ./
+  prune: false
+  sourceRef:
+    kind: OCIRepository
+    name: wayom-preview-release-production
+    namespace: productivity
+  interval: 10m
+  retryInterval: 1m
+---
+# The artifact comes from outside this repository, so it may only write this one ConfigMap.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: wayom-preview-release
+  namespace: flux-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: wayom-preview-release
+  namespace: flux-system
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["wayom-preview-release"]
+    verbs: ["get", "create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: wayom-preview-release
+  namespace: flux-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: wayom-preview-release
+subjects:
+  - kind: ServiceAccount
+    name: wayom-preview-release
+    namespace: flux-system
+---
+# The tag is substituted into the deployment, so accept nothing but a tag.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: wayom-preview-release
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: flux-system
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["configmaps"]
+        resourceNames: ["wayom-preview-release"]
+  validations:
+    - expression: >-
+        !has(object.binaryData) && has(object.data) && object.data.size() == 1 &&
+        'WAYOM_PREVIEW_TAG' in object.data &&
+        object.data['WAYOM_PREVIEW_TAG'].matches('^dashboard-[0-9a-f]{40}$')
+      message: Expected only WAYOM_PREVIEW_TAG, as dashboard-<commit SHA>
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: wayom-preview-release
+spec:
+  policyName: wayom-preview-release
+  validationActions: ["Deny"]

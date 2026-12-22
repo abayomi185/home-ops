@@ -24,8 +24,12 @@ spec:
     - name: cluster-configs
     - name: authelia-productivity-production
     - name: wayom-productivity-production
+    - name: wayom-preview-release-production
   postBuild:
     substituteFrom:
+      # First, so the cluster's own values win. Written by release.yaml.
+      - kind: ConfigMap
+        name: wayom-preview-release
       - kind: ConfigMap
         name: cluster-settings
       - kind: Secret
