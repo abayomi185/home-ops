@@ -74,6 +74,13 @@
       "groupName": "bambuddy"
     },
     {
+      "description": "Hermes moved from vYYYY.M.D to vX.Y.Z tags; ignore the old date tags and canaries",
+      "matchPackageNames": [
+        "nousresearch/hermes-agent"
+      ],
+      "allowedVersions": "/^v\\d{1,2}\\.\\d+\\.\\d+$/"
+    },
+    {
       "matchManagers": [
         "flux"
       ],
