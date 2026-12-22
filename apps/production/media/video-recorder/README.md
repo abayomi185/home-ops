@@ -12,9 +12,8 @@ nix-dotfiles `hosts/video-recorder`. Path is one of `a7v`, `a7cr`,
 
 ## Watching hardware (agents)
 
-`bench` is a live feed that is never recorded. Use it to check physical results,
-such as ghosting on an e-paper display. If it is offline, ask for a camera to be
-pointed at the project and streamed to
+`bench` is a live feed that is never recorded. Use it to check physical results.
+If it is offline, ask for a camera to be pointed at the project and streamed to
 `srt://video-recorder.internal.yomitosh.media:8895`.
 
 Grab frames with ffmpeg (`nix shell nixpkgs#ffmpeg`), then read the images:
@@ -25,7 +24,7 @@ FEED=rtsp://video-recorder.internal.yomitosh.media:8554/bench
 # One frame, now
 ffmpeg -y -loglevel fatal -rtsp_transport tcp -i $FEED -frames:v 1 frame.png
 
-# 2 fps for 5 seconds, e.g. across a display refresh
+# 2 fps for 5 seconds
 ffmpeg -y -loglevel fatal -rtsp_transport tcp -i $FEED -vf fps=2 -frames:v 10 frame-%02d.png
 ```
 
