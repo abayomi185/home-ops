@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: *name
-          image: alangrainger/immich-public-proxy:4.2.0@sha256:07aa43bd107a046b35b6c6d2b6918329c2425446068ebda2169ebb8b7e381225
+          image: alangrainger/immich-public-proxy:4.3.1@sha256:65b6fdf780179b69cd0147dd195974bf6715914ac8518fe5b848293be31026da
           imagePullPolicy: IfNotPresent
           env:
             - name: IMMICH_URL
