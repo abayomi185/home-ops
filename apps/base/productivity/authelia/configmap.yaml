@@ -175,6 +175,22 @@ data:
             access_token_signed_response_alg: none
             userinfo_signed_response_alg: none
             token_endpoint_auth_method: client_secret_post
+          - client_id: wayom
+            client_name: Wayom
+            client_secret: '{{ secret "/secrets/wayom_oidc_client_secret_digest" }}'
+            public: false
+            authorization_policy: two_factor
+            require_pkce: true
+            pkce_challenge_method: S256
+            redirect_uris:
+              - https://wayom.local.yomitosh.media/auth/authelia/callback
+            scopes:
+              - openid
+            response_types:
+              - code
+            grant_types:
+              - authorization_code
+            token_endpoint_auth_method: client_secret_basic
           - client_id: wayom-preview
             client_name: Wayom Preview
             client_secret: '{{ secret "/secrets/wayom_preview_oidc_client_secret_digest" }}'
