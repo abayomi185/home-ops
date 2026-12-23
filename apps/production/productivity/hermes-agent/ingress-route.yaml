@@ -10,6 +10,6 @@ spec:
       kind: Rule
       services:
         - name: hermes-agent-service
-          port: 9119
+          port: 9120
   tls:
     certResolver: letsencrypt
