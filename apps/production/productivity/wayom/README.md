@@ -10,7 +10,8 @@ To release what the preview runs, set its tag in the
 [deployment](../../../base/productivity/wayom/deployment.yaml):
 
 ```sh
-kubectl -n flux-system get configmap wayom-preview-release -o jsonpath='{.data.WAYOM_PREVIEW_TAG}'
+kubectl -n productivity rollout status deployment/wayom-preview-deployment
+kubectl -n productivity get deployment wayom-preview-deployment -o jsonpath='{.spec.template.spec.containers[0].image}'
 ```
 
 An init container applies database migrations before the new version starts. Going back
