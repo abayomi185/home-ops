@@ -26,6 +26,8 @@ spec:
               value: "100"
             - name: PORT
               value: "8000"
+            - name: VIRTUAL_PRINTER_ADVERTISE_ADDRESS
+              value: 10.1.5.97 # vp-service IP; otherwise slicers upload to the real printer
             - name: BAMBUDDY_OIDC_NAME
               value: Authelia
             - name: BAMBUDDY_OIDC_ISSUER_URL
