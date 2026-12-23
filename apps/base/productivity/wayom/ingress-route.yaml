@@ -8,6 +8,8 @@ spec:
   routes:
     - match: Host(`wayom.local.${DOMAIN}`)
       kind: Rule
+      middlewares:
+        - name: wayom-lan
       services:
         - name: wayom-service
           port: 3080

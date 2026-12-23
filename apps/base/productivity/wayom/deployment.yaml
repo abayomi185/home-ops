@@ -1,81 +1,92 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: &deploymentName wayom-deployment
+  name: &app wayom-deployment
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: *deploymentName
+      app: *app
   template:
     metadata:
       labels:
-        app: *deploymentName
+        app: *app
     spec:
+      automountServiceAccountToken: false
       imagePullSecrets:
         - name: ghcr-pull-secret
-      containers:
-        - name: wayom
-          image: ghcr.io/abayomi185/wayom:latest@sha256:9bb5e5cb260713f52b8a0d0884e3b6ee493fa75a08771dadaefd5a294cddaa6a # renovate: datasource=docker depName=ghcr.io/abayomi185/wayom
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 3080
-              name: http
-              protocol: TCP
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: wait-for-db
+          image: postgres:17-alpine
+          command: ["sh", "-ec", "until pg_isready -h wayom-db -U wayom -d wayom; do sleep 2; done"]
+          securityContext:
+            runAsUser: 70
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+        - name: migrate
+          image: &image ghcr.io/abayomi185/wayom:dashboard-67f5bc8f521ec3823cd9c233365a969568cab080
+          args: ["migrate"]
+          securityContext: &restricted
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           env:
-            - name: HOST
-              value: "0.0.0.0"
-            - name: PORT
-              value: "3080"
-            - name: DATABASE_URL
+            - &database
+              name: WAYOM_DATABASE_URL
               valueFrom:
                 secretKeyRef:
                   name: wayom-secrets
                   key: database_url
-            - name: WAYOM_CONFIG_PATH
-              value: /config/wayom.toml
-            - name: JWT_SECRET
+      containers:
+        - name: wayom
+          image: *image
+          securityContext: *restricted
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          ports:
+            - name: http
+              containerPort: 3080
+          env:
+            - *database
+            - name: WAYOM_ORIGIN
+              value: https://wayom.local.${DOMAIN}
+            - name: AUTHELIA_ISSUER
+              value: https://auth.${DOMAIN}
+            - name: AUTHELIA_CLIENT_ID
+              value: wayom
+            - name: AUTHELIA_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
                   name: wayom-secrets
-                  key: jwt_secret
-            - name: GITHUB_OAUTH_CLIENT_ID
+                  key: oidc_client_secret
+            - name: AUTHELIA_OWNER_SUB
               valueFrom:
                 secretKeyRef:
                   name: wayom-secrets
-                  key: github_oauth_client_id
-            - name: GITHUB_OAUTH_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: wayom-secrets
-                  key: github_oauth_client_secret
-            - name: GITHUB_OAUTH_REDIRECT_URL
-              valueFrom:
-                secretKeyRef:
-                  name: wayom-secrets
-                  key: github_oauth_redirect_url
+                  key: owner_sub
             - name: LUNCH_FLOW_API_KEY
               valueFrom:
                 secretKeyRef:
                   name: wayom-secrets
                   key: lunch_flow_api_key
-          volumeMounts:
-            - mountPath: /config
-              name: config
-              readOnly: true
           readinessProbe:
             httpGet:
-              path: /api/health
+              path: /api/ready
               port: http
-            initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /api/health
               port: http
-            initialDelaySeconds: 15
             periodSeconds: 20
-      volumes:
-        - name: config
-          configMap:
-            name: wayom-config
