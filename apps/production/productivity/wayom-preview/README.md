@@ -1,6 +1,7 @@
 # Wayom preview
 
-This is the full dashboard service from [Wayom](https://github.com/abayomi185/wayom-rs).
+Runs each main build of [Wayom](https://github.com/abayomi185/wayom-rs) with its own
+database, ahead of [production](../wayom/README.md).
 
 ## Releases
 
@@ -22,14 +23,11 @@ kubectl -n flux-system get configmap wayom-preview-release -o jsonpath='{.data.W
 
 - Use <https://wayom-preview.local.yomitosh.media> on LAN or WireGuard.
   The ingress has an IP allowlist and uses the internal HTTPS entry point.
-- The Authelia pod restarts once on rollout to load two confidential OIDC
-  clients. Each requires two factors, PKCE and its own exact callback.
-  Wayom checks the issuer and owner subject. GitHub remains on the legacy app.
+- Its Authelia client requires two factors, PKCE and its own exact callback.
+  Wayom checks the issuer and owner subject.
 - Check `/api/ready`, sign in and confirm the empty state before selecting
-  **Import from Lunch Flow**. There is no automatic import. The preview uses
-  the existing Lunch Flow key and GHCR pull secret. It has no legacy DB URL.
-  Before removing the legacy Flux workload, move these shared secrets to a
-  separate owner and update the preview dependency in `ks.yaml`.
+  **Import from Lunch Flow**. There is no automatic import. The Lunch Flow key
+  and GHCR pull secret come from [production](../wayom/README.md).
 
 ```sh
 kubectl -n flux-system get kustomization wayom-preview-productivity-production
@@ -54,7 +52,7 @@ environment. The Compose client is independent.
 ## Local Compose
 
 The `wayom-compose` callback is `https://localhost:3080/auth/authelia/callback`.
-For a fresh local checkout use Wayom's `wayom-service/.env.example`.
+For a fresh local checkout use Wayom's `.env.example`.
 The encrypted [Compose client secret](compose.sops.yaml) is for local use
 only and is excluded from Kustomize. Use its `stringData.oidc_client_secret`,
 the preview's `owner_sub`, issuer `https://auth.yomitosh.media`, and the same

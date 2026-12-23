@@ -9,7 +9,7 @@ spec:
   targetNamespace: productivity
   path: ./apps/production/productivity/wayom
   prune: true
-  wait: false
+  wait: true
   sourceRef:
     kind: GitRepository
     name: flux-system
@@ -22,6 +22,7 @@ spec:
       name: sops-age
   dependsOn:
     - name: cluster-configs
+    - name: authelia-productivity-production
   postBuild:
     substituteFrom:
       - kind: ConfigMap

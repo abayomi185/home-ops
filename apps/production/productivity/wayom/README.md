@@ -1,61 +1,47 @@
 # Wayom
 
-Rust API (axum) for personal finance tracking. Syncs accounts from Lunch Flow
-and GoCardless, stores transactions/holdings in PostgreSQL.
+Personal finance dashboard from [Wayom](https://github.com/abayomi185/wayom-rs), at
+<https://wayom.local.yomitosh.media> on LAN or WireGuard. Guest and IoT networks are blocked.
 
-## Architecture
+## Releases
 
-- **Image**: `ghcr.io/abayomi185/wayom` — built by GitHub Actions in
-  [wayom-rs](https://github.com/abayomi185/wayom-rs) on push to `main` (`:latest`
-  + `:sha-<short>`). The current manifest is amd64-only.
-- **Database**: Neon project `still-union-27993772`, branch `production`.
-  The unpooled connection string is stored as the SOPS-encrypted
-  `database_url` key in `wayom-secrets`.
-- **Migrations**: run automatically on server startup via `sqlx::migrate!`
-  (embedded at compile time). No initContainer needed — the server panics
-  if migrations fail, causing Kubernetes to restart the pod.
-- **Exposure**: ClusterIP + Traefik IngressRoute at `wayom.local.${DOMAIN}` (TLS via Let's Encrypt).
+Production runs a build that has already been on the [preview](../wayom-preview/README.md).
+To release what the preview runs, set its tag in the
+[deployment](../../../base/productivity/wayom/deployment.yaml):
+
+```sh
+kubectl -n productivity rollout status deployment/wayom-preview-deployment
+kubectl -n productivity get deployment wayom-preview-deployment -o jsonpath='{.spec.template.spec.containers[0].image}'
+```
+
+An init container applies database migrations before the new version starts. Going back
+to a build from before a migration needs a database restore too.
+
+## Operate
+
+```sh
+kubectl -n productivity exec deployment/wayom-deployment -- wayom-service status
+kubectl -n productivity exec deployment/wayom-deployment -- wayom-service sync
+```
+
+`sync` does the same as **Refresh** in the dashboard. There is no automatic import.
+
+## Sign-in
+
+Authelia only, with the `wayom` client: two factors, PKCE and one exact callback. Wayom
+also checks that the subject is `owner_sub`. To add the GitHub fallback, set the OAuth
+app's callback to `https://wayom.local.yomitosh.media/auth/github/callback` and pass
+`GITHUB_OWNER_ID`, `GITHUB_OAUTH_CLIENT_ID` and `GITHUB_OAUTH_CLIENT_SECRET` to the
+deployment. The last two are already in the secret.
+
+## Data
+
+PostgreSQL 17 runs as one StatefulSet replica that only the Wayom pod may reach. Its
+volume, `data-wayom-db-0`, lives on one node and has no backups yet. Deleting it deletes
+the history. To rotate the database password, change the PostgreSQL role along with
+`postgres_password` and `database_url`.
 
 ## Secrets
 
-`secret.sops.yaml` must be SOPS-encrypted before committing:
-
-```sh
-export SOPS_AGE_KEY=$(kubectl get secret sops-age -n flux-system -o=jsonpath='{.data}' | jq -r '."age.agekey"' | base64 --decode | tail -n 1)
-sops -e -i secret.sops.yaml
-```
-
-Required keys:
-
-| Key | Notes |
-|-----|-------|
-| `database_url` | Unpooled Neon connection string for the `production` branch. |
-| `jwt_secret` | **Must be < 32 characters** (the app panics if ≥ 32 — likely a bug to fix in wayom-rs, but respect it for now). |
-| `github_oauth_client_id` | GitHub OAuth App client ID. |
-| `github_oauth_client_secret` | GitHub OAuth App client secret. |
-| `github_oauth_redirect_url` | e.g. `https://wayom.local.yomitosh.media/api/auth/github/callback` — must match the GitHub OAuth App callback URL. |
-| `lunch_flow_api_key` | Lunch Flow personal API key. |
-
-## Config
-
-`configmap.yaml` mounts `wayom.toml` at `/config/wayom.toml`
-(`WAYOM_CONFIG_PATH=/config/wayom.toml`). Update `base_url` to the externally
-reachable URL (used for CORS origin matching and GoCardless callbacks).
-
-## Image updates
-
-The deployment pins `ghcr.io/abayomi185/wayom:latest` by digest. After pushing a
-new image to `main`, update the digest in `deployment.yaml` (Renovate will keep
-it fresh once the `@sha256:` digest is pinned).
-
-To pin a specific digest:
-```sh
-docker buildx imagetools inspect ghcr.io/abayomi185/wayom:latest --format '{{json .Manifest}}' | jq -r '.digest'
-```
-Then append `@sha256:<digest>` to the image reference.
-
-## GHCR authentication
-
-The wayom GHCR package is private, so the Deployment uses the SOPS-encrypted
-`ghcr-pull-secret` from `ghcr-secret.sops.yaml`. The secret must contain a valid
-`kubernetes.io/dockerconfigjson` payload for `ghcr.io`.
+`secret.sops.yaml` also supplies the preview's Lunch Flow key, and `ghcr-secret.sops.yaml`
+the pull secret for both.
