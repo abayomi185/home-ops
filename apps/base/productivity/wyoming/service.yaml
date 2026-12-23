@@ -1,0 +1,33 @@
+# Home Assistant runs outside the cluster and speaks raw TCP Wyoming, so both
+# servers share one MetalLB address.
+apiVersion: v1
+kind: Service
+metadata:
+  name: wyoming-whisper-service
+  annotations:
+    metallb.io/loadBalancerIPs: 10.1.5.95
+    metallb.io/allow-shared-ip: wyoming
+spec:
+  type: LoadBalancer
+  selector:
+    app: wyoming-whisper-deployment
+  ports:
+    - name: wyoming
+      port: 10300
+      protocol: TCP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wyoming-piper-service
+  annotations:
+    metallb.io/loadBalancerIPs: 10.1.5.95
+    metallb.io/allow-shared-ip: wyoming
+spec:
+  type: LoadBalancer
+  selector:
+    app: wyoming-piper-deployment
+  ports:
+    - name: wyoming
+      port: 10200
+      protocol: TCP
