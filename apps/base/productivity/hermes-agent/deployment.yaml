@@ -30,12 +30,13 @@ spec:
               value: "007"
             - name: TZ
               value: Europe/London
-            - name: HERMES_DASHBOARD
-              value: "true"
-            - name: HERMES_DASHBOARD_HOST
-              value: 0.0.0.0
-            - name: HERMES_DASHBOARD_PORT
-              value: "9119"
+            # Webapp sign-in (enabled in config.yaml, see production README)
+            - name: HERMES_DASHBOARD_OIDC_ISSUER
+              value: https://auth.${DOMAIN}
+            - name: HERMES_DASHBOARD_OIDC_CLIENT_ID
+              value: hermes
+            - name: HERMES_DASHBOARD_OIDC_SCOPES
+              value: openid profile email offline_access
             - name: HERMES_GATEWAY_BOOTSTRAP_STATE
               value: running
             - name: DISCORD_REQUIRE_MENTION
@@ -52,7 +53,7 @@ spec:
             - secretRef:
                 name: hermes-agent-secrets
           ports:
-            - containerPort: 9119
+            - containerPort: 9120
               name: http
               protocol: TCP
             - containerPort: 8642
