@@ -22,15 +22,9 @@ Endpoints (`/api/v1`, full spec at `/openapi.json`):
 
 ### Starting a print
 
-A request to print is the go-ahead. Do the checks below yourself, then start without asking for confirmation. Never print something nobody asked for.
+A request to print is the go-ahead: use your judgement and start it without asking for confirmation. Default to black PETG in A4 (global tray `3`).
 
-1. **Filament:** use black PETG in A4 (global tray `3`) unless the request or the project's docs name another. Check in the status that the tray holds it (`PETG`, `161616FF`).
-2. **Printer:** connected, `state` is `IDLE` or `FINISH`, door closed, no `hms_errors`, nothing else active in the queue.
-3. **Plate:** turn the chamber light on, take a fresh snapshot and look at it. If the textured PEI plate is in place and clearly empty, clear the hold.
-4. **Slice:** no warnings, fits the plate, right filament, and only the pauses you expect.
-5. Queue it, check that it starts, then say what is printing, in which filament and for how long. If it will pause for someone to insert parts, say when.
-
-Ask only if a check fails or you can't tell, for example when something is on the plate or the picture is too dark to judge. Say what you saw, and ask once.
+First make sure the printer is idle and healthy, the filament matches and the slice has no surprises. With the chamber light on, look at a fresh snapshot, and clear the plate if it is visibly empty. Ask only if something looks wrong or you can't tell.
 
 ### Gotchas
 
