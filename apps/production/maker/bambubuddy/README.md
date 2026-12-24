@@ -32,7 +32,7 @@ A request to print is the go-ahead. Do the checks below yourself, then start wit
 
 Ask only if a check fails or you can't tell, for example when something is on the plate or the picture is too dark to judge. Say what you saw, and ask once.
 
-Gotchas:
+### Gotchas
 
 - Don't slice with a local Bambu Studio CLI: results were poor. Use the sidecar, or ask for a `.gcode.3mf` exported from Bambu Studio
 - AMS feeds the left nozzle (slicer extruder 1). The right nozzle can't reach `x < 20.5`
