@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: wait-for-db
-          image: postgres:17-alpine
+          image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
           command: ["sh", "-ec", "until pg_isready -h wayom-preview-db -U wayom -d wayom; do sleep 2; done"]
           securityContext:
             runAsUser: 70
