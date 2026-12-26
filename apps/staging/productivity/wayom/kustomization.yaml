@@ -8,22 +8,7 @@ images:
   # Written by release.yaml
   - name: ghcr.io/abayomi185/wayom
     newTag: ${WAYOM_PREVIEW_TAG}
-  - name: postgres
-    newTag: 19-alpine
 patches:
-  - patch: |
-      apiVersion: apps/v1
-      kind: StatefulSet
-      metadata:
-        name: wayom-db
-      spec:
-        template:
-          spec:
-            containers:
-              - name: postgres
-                env:
-                  - name: PGDATA
-                    value: /var/lib/postgresql/data/19
   - patch: |
       apiVersion: apps/v1
       kind: Deployment
