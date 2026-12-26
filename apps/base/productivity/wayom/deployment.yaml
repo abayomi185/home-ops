@@ -30,7 +30,7 @@ spec:
             capabilities:
               drop: ["ALL"]
         - name: migrate
-          image: &image ghcr.io/abayomi185/wayom:dashboard-67f5bc8f521ec3823cd9c233365a969568cab080
+          image: &image ghcr.io/abayomi185/wayom
           args: ["migrate"]
           securityContext: &restricted
             allowPrivilegeEscalation: false

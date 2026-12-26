@@ -7,7 +7,7 @@ Personal finance dashboard from [Wayom](https://github.com/abayomi185/wayom-rs),
 
 Production runs a build that has already been on the [preview](../wayom-preview/README.md).
 To release what the preview runs, set its tag in the
-[deployment](../../../base/productivity/wayom/deployment.yaml):
+[kustomization](../../../base/productivity/wayom/kustomization.yaml):
 
 ```sh
 kubectl -n productivity rollout status deployment/wayom-preview-deployment
@@ -24,7 +24,13 @@ kubectl -n productivity exec deployment/wayom-deployment -- wayom-service status
 kubectl -n productivity exec deployment/wayom-deployment -- wayom-service sync
 ```
 
-`sync` does the same as **Refresh** in the dashboard. There is no automatic import.
+`sync` does the same as **Refresh** in the dashboard. The `wayom-import` CronJob runs it
+at 22:00 and 23:00 London time, and each run replaces that day's snapshot. A day without
+an import can't be filled in later. If the dashboard's last import is old, read the logs:
+
+```sh
+kubectl -n productivity logs -l app=wayom-import --prefix
+```
 
 ## Sign-in
 
@@ -36,7 +42,7 @@ deployment. The last two are already in the secret.
 
 ## Data
 
-PostgreSQL 17 runs as one StatefulSet replica that only the Wayom pod may reach. Its
+PostgreSQL 17 runs as one StatefulSet replica that only the Wayom pods may reach. Its
 volume, `data-wayom-db-0`, lives on one node and has no backups yet. Deleting it deletes
 the history. To rotate the database password, change the PostgreSQL role along with
 `postgres_password` and `database_url`.
