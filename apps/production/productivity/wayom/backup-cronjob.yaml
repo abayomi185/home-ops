@@ -29,7 +29,13 @@ spec:
           initContainers:
             - name: dump
               image: postgres:17-alpine # never older than wayom-db
-              command: ["sh", "-ec", 'pg_dump --format=custom --file=/backup/wayom.dump "$WAYOM_DATABASE_URL"']
+              # The network policy takes a few seconds to let a new pod in, and pg_dump doesn't retry.
+              command:
+                - sh
+                - -ec
+                - |
+                  until pg_isready -d "$WAYOM_DATABASE_URL"; do sleep 1; done
+                  pg_dump --format=custom --file=/backup/wayom.dump "$WAYOM_DATABASE_URL"
               securityContext: &restricted
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
