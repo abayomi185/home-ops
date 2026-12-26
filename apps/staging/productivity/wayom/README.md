@@ -6,7 +6,7 @@ namespace, ahead of [production](../../../production/productivity/wayom/README.m
 
 It uses production's [base](../../../base/productivity/wayom/), so a change there reaches
 both. What differs is in [kustomization.yaml](kustomization.yaml): secrets, hostname, Authelia
-client, image tag and PostgreSQL version. It imports on the same schedule and has no backups.
+client and image tag. It imports on the same schedule and has no backups.
 
 ## Releases
 
