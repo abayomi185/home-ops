@@ -5,6 +5,7 @@ apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: wayom-preview-release
+  # Not staging: its pull secret arrives with the app, which waits for this.
   namespace: productivity
 spec:
   interval: 2m
