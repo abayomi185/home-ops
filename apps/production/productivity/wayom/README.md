@@ -29,7 +29,6 @@ at 22:00 and 23:00 London time, and each run replaces that day's snapshot. A day
 an import can't be filled in later. If the dashboard's last import is old, read the logs:
 
 ```sh
-kubectl -n productivity get jobs -l batch.kubernetes.io/cronjob-name=wayom-import
 kubectl -n productivity logs -l app=wayom-import --prefix
 ```
 
