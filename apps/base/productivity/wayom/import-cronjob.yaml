@@ -1,0 +1,54 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: &app wayom-import
+spec:
+  # After US markets close. The second run replaces the first, or makes up for its failure.
+  schedule: "0 22,23 * * *"
+  timeZone: Europe/London
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels:
+            app: *app
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          imagePullSecrets:
+            - name: ghcr-pull-secret
+          securityContext:
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: import
+              image: ghcr.io/abayomi185/wayom
+              args: ["sync"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 25m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+              env:
+                - name: WAYOM_DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: wayom-secrets
+                      key: database_url
+                - name: LUNCH_FLOW_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: wayom-secrets
+                      key: lunch_flow_api_key

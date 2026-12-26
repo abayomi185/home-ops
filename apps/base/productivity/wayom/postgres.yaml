@@ -81,6 +81,9 @@ spec:
         - podSelector:
             matchLabels:
               app: wayom-deployment
+        - podSelector:
+            matchLabels:
+              app: wayom-import
       ports:
         - protocol: TCP
           port: 5432
