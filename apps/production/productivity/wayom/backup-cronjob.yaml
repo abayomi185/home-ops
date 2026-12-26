@@ -1,0 +1,84 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: &app wayom-backup
+spec:
+  schedule: "30 23 * * *" # after the last import
+  timeZone: Europe/London
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels:
+            app: *app
+        spec:
+          restartPolicy: Never
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 70
+            runAsGroup: 70
+            fsGroup: 70
+            seccompProfile:
+              type: RuntimeDefault
+          initContainers:
+            - name: dump
+              image: postgres:17-alpine
+              command: ["sh", "-ec", 'pg_dump --format=custom --file=/backup/wayom.dump "$WAYOM_DATABASE_URL"']
+              securityContext: &restricted
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
+              env:
+                - name: WAYOM_DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: wayom-secrets
+                      key: database_url
+              volumeMounts: &backup
+                - name: backup
+                  mountPath: /backup
+          containers:
+            - name: upload
+              image: rclone/rclone:1.76.1
+              # One file a day. Keep the newest 14, however old they are.
+              command:
+                - sh
+                - -euo
+                - pipefail
+                - -c
+                - |
+                  rclone copyto /backup/wayom.dump "backups:wayom-$(date -u +%F).dump"
+                  rclone lsf --include 'wayom-*.dump' backups: | sort | head -n -14 |
+                    while read -r old; do rclone deletefile "backups:$old"; done
+                  rclone lsf backups:
+              securityContext: *restricted
+              envFrom:
+                - secretRef:
+                    name: wayom-backup-secrets
+              env:
+                - name: RCLONE_CONFIG_R2_TYPE
+                  value: s3
+                - name: RCLONE_CONFIG_R2_PROVIDER
+                  value: Cloudflare
+                - name: RCLONE_CONFIG_R2_NO_CHECK_BUCKET
+                  value: "true"
+                # Encrypts the contents and leaves the names readable.
+                - name: RCLONE_CONFIG_BACKUPS_TYPE
+                  value: crypt
+                - name: RCLONE_CONFIG_BACKUPS_REMOTE
+                  value: r2:wayom-backups
+                - name: RCLONE_CONFIG_BACKUPS_FILENAME_ENCRYPTION
+                  value: "off"
+                - name: RCLONE_CONFIG_BACKUPS_SUFFIX
+                  value: none
+              volumeMounts: *backup
+          volumes:
+            - name: backup
+              emptyDir: {}

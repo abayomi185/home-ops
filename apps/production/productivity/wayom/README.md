@@ -43,9 +43,31 @@ deployment. The last two are already in the secret.
 ## Data
 
 PostgreSQL 17 runs as one StatefulSet replica that only the Wayom pods may reach. Its
-volume, `data-wayom-db-0`, lives on one node and has no backups yet. Deleting it deletes
-the history. To rotate the database password, change the PostgreSQL role along with
+volume, `data-wayom-db-0`, lives on one node. Deleting it leaves only the backups. To rotate the database password, change the PostgreSQL role along with
 `postgres_password` and `database_url`.
+
+## Backups
+
+The `wayom-backup` CronJob dumps the database at 23:30 London time, encrypts it and uploads
+it to the `wayom-backups` R2 bucket in the home Cloudflare account. It keeps the newest 14.
+The encryption password is in `backup-secret.sops.yaml`. Without it the backups can't be read.
+
+To back up now, and list what's there:
+
+```sh
+kubectl -n productivity create job --from=cronjob/wayom-backup wayom-backup-manual
+kubectl -n productivity logs -f job/wayom-backup-manual -c upload
+kubectl -n productivity delete job wayom-backup-manual
+```
+
+To restore, put the secret's `stringData` and the `RCLONE_*` settings from
+[backup-cronjob.yaml](backup-cronjob.yaml) in the environment, then fetch a dump and load it
+into an empty database:
+
+```sh
+rclone copyto backups:wayom-YYYY-MM-DD.dump wayom.dump
+pg_restore --no-owner --single-transaction --exit-on-error --dbname "$DATABASE_URL" wayom.dump
+```
 
 ## Secrets
 
