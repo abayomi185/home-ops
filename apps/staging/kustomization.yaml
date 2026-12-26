@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+nameSuffix: -staging
+resources:
+  - ./namespace.yaml
+  - ./traefik-secrets-reader.yaml
+labels:
+  - pairs:
+      env: staging
