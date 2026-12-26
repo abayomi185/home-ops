@@ -28,7 +28,7 @@ spec:
               type: RuntimeDefault
           initContainers:
             - name: dump
-              image: postgres:17-alpine # never older than wayom-db
+              image: postgres:18-alpine # never older than wayom-db
               # The network policy takes a few seconds to let a new pod in, and pg_dump doesn't retry.
               command:
                 - sh

@@ -28,7 +28,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: postgres
-          image: postgres:17-alpine
+          image: postgres:18-alpine
           resources:
             requests:
               cpu: 50m
@@ -40,7 +40,7 @@ spec:
               containerPort: 5432
           env:
             - name: PGDATA
-              value: /var/lib/postgresql/data/pgdata
+              value: /var/lib/postgresql/data/18 # one folder per major version
             - name: POSTGRES_USER
               value: wayom
             - name: POSTGRES_DB

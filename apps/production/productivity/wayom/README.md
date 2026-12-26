@@ -42,7 +42,7 @@ deployment. The last two are already in the secret.
 
 ## Data
 
-PostgreSQL 17 runs as one StatefulSet replica that only the Wayom pods may reach. Its
+PostgreSQL 18 runs as one StatefulSet replica that only the Wayom pods may reach. Its
 volume, `data-wayom-db-0`, lives on one node. Deleting it leaves only the backups. To rotate
 the database password, change the PostgreSQL role along with `postgres_password` and
 `database_url`.

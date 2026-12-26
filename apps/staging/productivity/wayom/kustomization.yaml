@@ -8,8 +8,6 @@ images:
   # Written by release.yaml
   - name: ghcr.io/abayomi185/wayom
     newTag: ${WAYOM_PREVIEW_TAG}
-  - name: postgres
-    newTag: 18-alpine
 patches:
   - patch: |
       apiVersion: apps/v1
