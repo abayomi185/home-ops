@@ -7,6 +7,7 @@ and Kustomize handles the overlays.
 
 - [`apps/base/`](apps/base/) — shared app configs
 - [`apps/production/`](apps/production/) — production overlays, with notes beside each app
+- [`apps/staging/`](apps/staging/) — staging overlays, in one `staging` namespace
 - [`clusters/homelab/`](clusters/homelab/) — Flux, cluster settings and alerts
 
 ## 🔗 Elsewhere

@@ -14,7 +14,8 @@ Flux-managed Kubernetes homelab running in Proxmox. GitOps workflow using Kustom
 home-ops/
 ├── apps/                    # Application manifests
 │   ├── base/                # Shared base configs (no env-specific values)
-│   └── production/          # Production overlays
+│   ├── production/          # Production overlays
+│   └── staging/             # Staging overlays, all in the `staging` namespace
 ├── clusters/homelab/        # Cluster-specific configs
 │   ├── flux/flux-system/    # Flux bootstrap (DO NOT EDIT)
 │   ├── configs/             # Cluster secrets & settings
@@ -29,6 +30,7 @@ home-ops/
 |------|----------|-------|
 | Add new app | `apps/base/<category>/<app>/` | Create deployment.yaml + service.yaml + kustomization.yaml |
 | Override for production | `apps/production/<category>/<app>/` | Reference `../../../base/<category>/<app>` |
+| Try an app in staging | `apps/staging/<category>/<app>/` | Same base, but patch every `IngressRoute` host and drop the `public` entrypoint. List its `ks.yaml` in `apps/staging/kustomization.yaml` |
 | Modify Flux config | `clusters/homelab/flux/flux-system/` | Re-run `flux bootstrap` after changes |
 | Add cluster secret | `clusters/homelab/configs/` | Must be `.sops.yaml` encrypted |
 | Configure alerts | `clusters/homelab/alerts/` | Discord webhook via SOPS |

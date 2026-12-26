@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./secret.sops.yaml
+  - ./ghcr-secret.sops.yaml
+  - ../../../base/productivity/wayom
+images:
+  # Written by release.yaml
+  - name: ghcr.io/abayomi185/wayom
+    newTag: ${WAYOM_PREVIEW_TAG}
+  - name: postgres
+    newTag: 18-alpine
+patches:
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: wayom-deployment
+      spec:
+        template:
+          spec:
+            containers:
+              - name: wayom
+                env:
+                  - name: WAYOM_ORIGIN
+                    value: https://wayom-preview.local.${DOMAIN}
+                  - name: AUTHELIA_CLIENT_ID
+                    value: wayom-preview
+  - target:
+      kind: IngressRoute
+      name: wayom
+    patch: |
+      - op: replace
+        path: /spec/routes/0/match
+        value: Host(`wayom-preview.local.${DOMAIN}`)
