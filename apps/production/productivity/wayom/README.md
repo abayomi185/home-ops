@@ -43,15 +43,23 @@ deployment. The last two are already in the secret.
 ## Data
 
 PostgreSQL 17 runs as one StatefulSet replica that only the Wayom pods may reach. Its
-volume, `data-wayom-db-0`, lives on one node. Deleting it leaves only the backups. To rotate the database password, change the PostgreSQL role along with
-`postgres_password` and `database_url`.
+volume, `data-wayom-db-0`, lives on one node. Deleting it leaves only the backups. To rotate
+the database password, change the PostgreSQL role along with `postgres_password` and
+`database_url`.
 
 ## Backups
 
 The `wayom-backup` CronJob dumps the database at 23:30 London time, encrypts it and uploads
 it to the `wayom-backups` R2 bucket in the home Cloudflare account. It keeps the newest 14.
-The encryption password is in `backup-secret.sops.yaml`. Without it the backups can't be read. If
-the cluster is gone, decrypt that file with one of the workstation keys in `.sops.yaml`.
+The encryption password is in `backup-secret.sops.yaml`. Without it the backups can't be
+read. If the cluster is gone, decrypt that file with one of the workstation keys in
+`.sops.yaml`.
+
+Nothing reports a failed night. `LAST SUCCESSFUL` here should be under a day old:
+
+```sh
+kubectl -n productivity get cronjob wayom-backup -o custom-columns='LAST SUCCESSFUL:.status.lastSuccessfulTime'
+```
 
 To back up now, and list what's there:
 

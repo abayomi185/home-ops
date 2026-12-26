@@ -28,7 +28,7 @@ spec:
               type: RuntimeDefault
           initContainers:
             - name: dump
-              image: postgres:17-alpine
+              image: postgres:17-alpine # never older than wayom-db
               command: ["sh", "-ec", 'pg_dump --format=custom --file=/backup/wayom.dump "$WAYOM_DATABASE_URL"']
               securityContext: &restricted
                 allowPrivilegeEscalation: false
