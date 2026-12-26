@@ -12,6 +12,10 @@ spec:
           operator: Equal
           value: vps-public
           effect: NoSchedule
+        - key: dedicated
+          operator: Equal
+          value: work
+          effect: NoSchedule
       containers:
         - name: traefik
           args:
@@ -27,7 +31,7 @@ spec:
             - "--ping=true"
             - "--providers.kubernetescrd"
             # Without cluster-wide secret access, watch only namespaces with routes.
-            - "--providers.kubernetescrd.namespaces=maker,media,network-system,productivity"
+            - "--providers.kubernetescrd.namespaces=maker,media,network-system,productivity,work-corda,work-christian-story,work-spaceweb"
             - "--providers.kubernetescrd.allowCrossNamespace=true"
             - "--providers.kubernetescrd.allowExternalNameServices=true"
             # ACME via Cloudflare DNS-01 challenge
@@ -35,6 +39,10 @@ spec:
             - "--certificatesresolvers.letsencrypt.acme.dnschallenge.provider=cloudflare"
             - "--certificatesresolvers.letsencrypt.acme.dnschallenge.delaybeforecheck=60"
             - "--certificatesresolvers.letsencrypt.acme.dnschallenge.resolvers=1.1.1.1:53,8.8.8.8:53"
+            # ACME HTTP-01 for client/work domains outside the homelab Cloudflare account
+            - "--certificatesresolvers.letsencrypt-http.acme.storage=/data/acme-http.json"
+            - "--certificatesresolvers.letsencrypt-http.acme.httpchallenge=true"
+            - "--certificatesresolvers.letsencrypt-http.acme.httpchallenge.entrypoint=web"
             # Default TLS certs — wildcards for public + LAN domains
             # internal.yomitosh.media is for infrastructure devices (Dnsmasq), not k8s apps
             - "--entrypoints.websecure.http.tls.domains[0].main=${DOMAIN}"
