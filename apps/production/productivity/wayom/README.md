@@ -71,12 +71,12 @@ kubectl -n productivity delete job wayom-backup-manual
 ```
 
 To restore, put the secret's `stringData` and the `RCLONE_*` settings from
-[backup-cronjob.yaml](backup-cronjob.yaml) in the environment, then fetch a dump and load it
-into an empty database:
+[backup-cronjob.yaml](backup-cronjob.yaml) in the environment, then fetch a dump and load it.
+This replaces what's in the database:
 
 ```sh
 rclone copyto backups:wayom-YYYY-MM-DD.dump wayom.dump
-pg_restore --no-owner --single-transaction --exit-on-error --dbname "$DATABASE_URL" wayom.dump
+pg_restore --clean --if-exists --no-owner --single-transaction --exit-on-error --dbname "$DATABASE_URL" wayom.dump
 ```
 
 ## Secrets

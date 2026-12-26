@@ -55,7 +55,7 @@ spec:
                 - -c
                 - |
                   rclone copyto /backup/wayom.dump "backups:wayom-$(date -u +%F).dump"
-                  rclone lsf --include 'wayom-*.dump' backups: | sort | head -n -14 |
+                  rclone lsf --files-only --include 'wayom-????-??-??.dump' backups: | sort | head -n -14 |
                     while read -r old; do rclone deletefile "backups:$old"; done
                   rclone lsf backups:
               securityContext: *restricted
