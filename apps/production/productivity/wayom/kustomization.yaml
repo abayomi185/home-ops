@@ -3,4 +3,6 @@ kind: Kustomization
 resources:
   - ./secret.sops.yaml
   - ./ghcr-secret.sops.yaml
+  - ./backup-secret.sops.yaml
+  - ./backup-cronjob.yaml
   - ../../../base/productivity/wayom

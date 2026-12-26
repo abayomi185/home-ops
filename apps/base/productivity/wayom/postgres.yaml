@@ -84,6 +84,9 @@ spec:
         - podSelector:
             matchLabels:
               app: wayom-import
+        - podSelector:
+            matchLabels:
+              app: wayom-backup
       ports:
         - protocol: TCP
           port: 5432
