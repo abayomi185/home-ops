@@ -4,6 +4,9 @@ nameSuffix: -staging
 resources:
   - ./namespace.yaml
   - ./traefik-secrets-reader.yaml
+  # Flux Kustomizations
+  - ./productivity/wayom/ks.yaml
+  - ./productivity/wayom/release.yaml
 labels:
   - pairs:
       env: staging

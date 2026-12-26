@@ -3,11 +3,11 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: wayom-preview-productivity
+  name: wayom-productivity
   namespace: flux-system
 spec:
-  targetNamespace: productivity
-  path: ./apps/production/productivity/wayom-preview
+  targetNamespace: staging
+  path: ./apps/staging/productivity/wayom
   prune: true
   wait: true
   sourceRef:
@@ -23,8 +23,7 @@ spec:
   dependsOn:
     - name: cluster-configs
     - name: authelia-productivity-production
-    - name: wayom-productivity-production
-    - name: wayom-preview-release-production
+    - name: wayom-preview-release-staging
   postBuild:
     substituteFrom:
       # First, so the cluster's own values win. Written by release.yaml.

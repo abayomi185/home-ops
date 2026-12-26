@@ -1,6 +1,6 @@
 ---
 # Wayom's CI publishes a ConfigMap naming the image tag to run. Flux applies it here
-# and ks.yaml substitutes the tag. Names below carry the overlay's -production suffix.
+# and ks.yaml substitutes the tag. Names below carry the overlay's -staging suffix.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
@@ -20,13 +20,13 @@ metadata:
   name: wayom-preview-release
   namespace: flux-system
 spec:
-  serviceAccountName: wayom-preview-release-production
+  serviceAccountName: wayom-preview-release-staging
   targetNamespace: flux-system
   path: ./
   prune: false
   sourceRef:
     kind: OCIRepository
-    name: wayom-preview-release-production
+    name: wayom-preview-release-staging
     namespace: productivity
   interval: 10m
   retryInterval: 1m

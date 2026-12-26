@@ -10,7 +10,7 @@ Application manifests using Kustomize base/overlay pattern. Base holds shared co
 
 ```
 apps/
-├── kustomization.yaml       # Entry point → references production/
+├── kustomization.yaml       # Entry point → references production/ and staging/
 ├── base/                    # Shared configs (no env values)
 │   ├── media/               # Sonarr, Radarr, Jellyfin, etc.
 │   ├── productivity/        # Open-WebUI, Authelia
@@ -19,6 +19,7 @@ apps/
 │   ├── kube-system/         # CSI-driver, Intel plugin, NFD
 │   ├── cert-manager/        # Certificate management
 │   └── storage/             # Storage configs
+├── staging/                 # Same layout, nameSuffix: -staging, one `staging` namespace
 └── production/              # Environment overlays
     ├── kustomization.yaml   # nameSuffix: -production, labels: env=production
     └── <category>/<app>/    # References ../../../base/<category>/<app>

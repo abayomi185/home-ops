@@ -7,6 +7,3 @@ resources:
   - ./service.yaml
   - ./middleware.yaml
   - ./ingress-route.yaml
-images:
-  - name: ghcr.io/abayomi185/wayom
-    newTag: dashboard-67f5bc8f521ec3823cd9c233365a969568cab080

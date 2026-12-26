@@ -30,7 +30,7 @@ spec:
             - "--ping=true"
             - "--providers.kubernetescrd"
             # Without cluster-wide secret access, watch only namespaces with routes.
-            - "--providers.kubernetescrd.namespaces=maker,media,network-system,productivity"
+            - "--providers.kubernetescrd.namespaces=maker,media,network-system,productivity,staging"
             - "--providers.kubernetescrd.allowCrossNamespace=true"
           env:
             - name: CF_DNS_API_TOKEN

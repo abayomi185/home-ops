@@ -5,13 +5,13 @@ Personal finance dashboard from [Wayom](https://github.com/abayomi185/wayom-rs),
 
 ## Releases
 
-Production runs a build that has already been on the [preview](../wayom-preview/README.md).
+Production runs a build that has already been on the [preview](../../../staging/productivity/wayom/README.md).
 To release what the preview runs, set its tag in the
-[kustomization](../../../base/productivity/wayom/kustomization.yaml):
+[kustomization](kustomization.yaml):
 
 ```sh
-kubectl -n productivity rollout status deployment/wayom-preview-deployment
-kubectl -n productivity get deployment wayom-preview-deployment -o jsonpath='{.spec.template.spec.containers[0].image}'
+kubectl -n staging rollout status deployment/wayom-deployment
+kubectl -n staging get deployment wayom-deployment -o jsonpath='{.spec.template.spec.containers[0].image}'
 ```
 
 An init container applies database migrations before the new version starts. Going back
@@ -81,5 +81,4 @@ pg_restore --clean --if-exists --no-owner --single-transaction --exit-on-error -
 
 ## Secrets
 
-`secret.sops.yaml` also supplies the preview's Lunch Flow key, and `ghcr-secret.sops.yaml`
-the pull secret for both.
+`ghcr-secret.sops.yaml` is also what Flux uses to fetch the preview's release artifact.
