@@ -29,7 +29,13 @@ spec:
           containers:
             - name: import
               image: ghcr.io/abayomi185/wayom
-              args: ["sync"]
+              # Uptime Kuma alerts when the check-ins stop. Staging has no ping URL.
+              command:
+                - sh
+                - -ec
+                - |
+                  wayom-service sync
+                  [ -z "$PING_URL" ] || curl -fsS -m 10 --retry 3 --retry-all-errors "$PING_URL" || echo "Check-in failed"
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
@@ -52,3 +58,9 @@ spec:
                     secretKeyRef:
                       name: wayom-secrets
                       key: lunch_flow_api_key
+                - name: PING_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: wayom-secrets
+                      key: import_ping_url
+                      optional: true

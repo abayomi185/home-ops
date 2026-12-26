@@ -64,6 +64,7 @@ spec:
                   rclone lsf --files-only --include 'wayom-????-??-??.dump' backups: | sort | head -n -14 |
                     while read -r old; do rclone deletefile "backups:$old"; done
                   rclone lsf backups:
+                  wget -q -T 10 -O - "$PING_URL" || echo "Check-in failed"
               securityContext: *restricted
               envFrom:
                 - secretRef:

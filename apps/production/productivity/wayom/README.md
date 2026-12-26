@@ -26,7 +26,7 @@ kubectl -n productivity exec deployment/wayom-deployment -- wayom-service sync
 
 `sync` does the same as **Refresh** in the dashboard. The `wayom-import` CronJob runs it
 at 22:00 and 23:00 London time, and each run replaces that day's snapshot. A day without
-an import can't be filled in later. If the dashboard's last import is old, read the logs:
+an import can't be filled in later. To see why one failed:
 
 ```sh
 kubectl -n productivity logs -l app=wayom-import --prefix
@@ -55,12 +55,6 @@ The encryption password is in `backup-secret.sops.yaml`. Without it the backups 
 read. If the cluster is gone, decrypt that file with one of the workstation keys in
 `.sops.yaml`.
 
-Nothing reports a failed night. `LAST SUCCESSFUL` here should be under a day old:
-
-```sh
-kubectl -n productivity get cronjob wayom-backup -o custom-columns='LAST SUCCESSFUL:.status.lastSuccessfulTime'
-```
-
 To back up now, and list what's there:
 
 ```sh
@@ -78,6 +72,20 @@ This replaces what's in the database:
 rclone copyto backups:wayom-YYYY-MM-DD.dump wayom.dump
 pg_restore --clean --if-exists --no-owner --single-transaction --exit-on-error --dbname "$DATABASE_URL" wayom.dump
 ```
+
+## Alerts
+
+Both jobs check in with a push monitor in [Uptime Kuma](https://uptime-kuma.local.yomitosh.media)
+after each success. A missing check-in alerts through Pushover:
+
+| Monitor | Alerts after | Pushover channel |
+|---------|--------------|------------------|
+| Wayom import | 24h20m, about 23:20, in time to press **Refresh** before midnight | urgent |
+| Wayom backup | 34h, about 09:30 the next morning | normal |
+
+The monitors live only in Uptime Kuma. Their URLs are `import_ping_url` in `secret.sops.yaml`
+and `PING_URL` in `backup-secret.sops.yaml`. Uptime Kuma runs in the same cluster, so it can't
+report the whole cluster being down.
 
 ## Secrets
 
