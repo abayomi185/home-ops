@@ -50,13 +50,15 @@ volume, `data-wayom-db-0`, lives on one node. Deleting it leaves only the backup
 
 The `wayom-backup` CronJob dumps the database at 23:30 London time, encrypts it and uploads
 it to the `wayom-backups` R2 bucket in the home Cloudflare account. It keeps the newest 14.
-The encryption password is in `backup-secret.sops.yaml`. Without it the backups can't be read.
+The encryption password is in `backup-secret.sops.yaml`. Without it the backups can't be read. If
+the cluster is gone, decrypt that file with one of the workstation keys in `.sops.yaml`.
 
 To back up now, and list what's there:
 
 ```sh
 kubectl -n productivity create job --from=cronjob/wayom-backup wayom-backup-manual
-kubectl -n productivity logs -f job/wayom-backup-manual -c upload
+kubectl -n productivity wait --for=condition=complete --timeout=16m job/wayom-backup-manual
+kubectl -n productivity logs job/wayom-backup-manual -c upload
 kubectl -n productivity delete job wayom-backup-manual
 ```
 
