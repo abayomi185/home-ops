@@ -35,7 +35,7 @@ spec:
                 - -ec
                 - |
                   wayom-service sync
-                  [ -z "$PING_URL" ] || curl -fsS -m 10 --retry 3 "$PING_URL" || echo "Check-in failed"
+                  [ -z "$PING_URL" ] || curl -fsS -m 10 --retry 3 --retry-all-errors "$PING_URL" || echo "Check-in failed"
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
