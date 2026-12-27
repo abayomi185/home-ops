@@ -8,3 +8,29 @@ spec:
   valuesFrom:
     - kind: ConfigMap
       name: crowdsec-helm-chart-value-overrides
+  # After a node reboot the agent pod keeps its name, so registering it again
+  # fails ("user already exist"). This is the chart's command plus a fallback
+  # to the credentials still in the pod's emptyDir.
+  # https://github.com/crowdsecurity/helm-charts/issues/252
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: DaemonSet
+              name: crowdsec-agent
+            patch: |
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: crowdsec-agent
+              spec:
+                template:
+                  spec:
+                    initContainers:
+                      - name: wait-for-lapi-and-register
+                        command:
+                          - sh
+                          - -c
+                          - |
+                            until nc "$LAPI_HOST" "$LAPI_PORT" -z; do echo waiting for lapi to start; sleep 5; done
+                            ln -s /staging/etc/crowdsec /etc/crowdsec && cscli lapi register --machine "$USERNAME" -u "$LAPI_URL" --token "$REGISTRATION_TOKEN" && cp /etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml || [ -s /tmp_config/local_api_credentials.yaml ]
