@@ -26,5 +26,5 @@ spec:
                   - -c
                   - |
                     until nc "$LAPI_HOST" "$LAPI_PORT" -z; do echo waiting for lapi to start; sleep 5; done
-                    [ -f /tmp_config/local_api_credentials.yaml ] && echo already registered && exit 0
+                    [ -s /tmp_config/local_api_credentials.yaml ] && echo already registered && exit 0
                     ln -s /staging/etc/crowdsec /etc/crowdsec && cscli lapi register --machine "$USERNAME" -u "$LAPI_URL" --token "$REGISTRATION_TOKEN" && cp /etc/crowdsec/local_api_credentials.yaml /tmp_config/local_api_credentials.yaml
