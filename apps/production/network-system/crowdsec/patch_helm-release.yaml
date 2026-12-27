@@ -28,6 +28,11 @@ spec:
                   spec:
                     initContainers:
                       - name: wait-for-lapi-and-register
+                        # Chart hardcodes 50Mi; cscli is a 112 MiB binary and can stall
+                        # for minutes rereading itself from disk
+                        resources:
+                          limits:
+                            memory: 250Mi
                         command:
                           - sh
                           - -c
