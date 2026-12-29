@@ -24,7 +24,7 @@ spec:
               value: /config/transmission-home
             - name: GLOBAL_APPLY_PERMISSIONS
               value: "false"
-          image: haugene/transmission-openvpn:latest@sha256:845fe4f75bb723919dd72363fae3bb7a2a89b6cb6f807c3b0c4073ebfdd42293
+          image: haugene/transmission-openvpn:latest@sha256:7dac27919ba50fbafd0d03fc0c42bb9010ece5472678bf58a1f4df4440db87bf
           imagePullPolicy: IfNotPresent
           name: transmission
           ports:
