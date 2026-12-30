@@ -7,6 +7,9 @@ spec:
   # A single-instance PDB blocks every node drain. Storage is on NFS, so the
   # pod can move; a drain just means a short DB restart.
   enablePDB: false
+  # Seconds to wait for clients to disconnect before closing their connections
+  # (default 180). A node shutdown only gives the pod 80 s.
+  smartShutdownTimeout: 15
 
   storage:
     size: 8Gi
