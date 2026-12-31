@@ -17,10 +17,9 @@ metadata:
   name: grafana-lan
 spec:
   ipAllowList:
-    # Native, infrastructure, main LAN, cluster backplane and WireGuard.
-    # Deliberately excludes the guest and IoT VLANs.
+    # Infrastructure, main LAN, cluster backplane and WireGuard.
+    # Deliberately excludes the native, guest and IoT VLANs.
     sourceRange:
-      - 10.1.1.0/24
       - 10.1.5.0/24
       - 10.1.10.0/24
       - 10.0.7.0/24
@@ -43,5 +42,3 @@ spec:
           port: 3000
   tls:
     certResolver: letsencrypt
-    domains:
-      - main: grafana.local.${DOMAIN}
