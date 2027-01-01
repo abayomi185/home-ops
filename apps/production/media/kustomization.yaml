@@ -4,7 +4,6 @@ resources:
   - ./namespace.yaml
   - ./traefik-secrets-reader.yaml
   # Flux Kustomizations
-  # - ./audiobookshelf/ks.yaml # pvc not available
   - ./bazarr/ks.yaml
   - ./calibre-web/ks.yaml
   - ./immich/ks.yaml
