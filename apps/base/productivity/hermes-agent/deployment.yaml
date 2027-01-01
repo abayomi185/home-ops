@@ -15,7 +15,7 @@ spec:
         app: *deploymentName
     spec:
       containers:
-        - image: nousresearch/hermes-agent:v1.1.1@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f
+        - image: nousresearch/hermes-agent:v1.1.3@sha256:321d1f195d57d4662b7a3677216017ee38ca0fd461e5a01ac2ccb5cac0545527
           imagePullPolicy: IfNotPresent
           name: hermes-agent
           args:
