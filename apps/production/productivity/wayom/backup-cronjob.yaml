@@ -28,7 +28,7 @@ spec:
               type: RuntimeDefault
           initContainers:
             - name: dump
-              image: postgres:19-alpine # never older than wayom-db
+              image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8 # never older than wayom-db
               # The network policy takes a few seconds to let a new pod in, and pg_dump doesn't retry.
               command:
                 - sh
@@ -52,7 +52,7 @@ spec:
                   mountPath: /backup
           containers:
             - name: upload
-              image: rclone/rclone:1.76.1
+              image: rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
               # One file a day. Keep the newest 14, however old they are.
               command:
                 - sh
