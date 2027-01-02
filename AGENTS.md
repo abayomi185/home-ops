@@ -88,6 +88,10 @@ flux bootstrap github --owner=abayomi185 --repository=home-ops --branch=main --p
 kubectl create secret generic sops-age --namespace=flux-system --from-file=age.agekey=/dev/stdin < age.agekey
 ```
 
+## ISSUES
+
+Create issues with `gh issue create --project Homelab` so they land on the [Homelab board](https://github.com/users/abayomi185/projects/2). It has no auto-add for this repo.
+
 ## NOTES
 
 - 3 AGE keys configured: mbp16, mbp14, cluster
