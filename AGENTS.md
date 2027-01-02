@@ -95,6 +95,6 @@ Create issues with `gh issue create --project Homelab` so they land on the [Home
 ## NOTES
 
 - 3 AGE keys configured: mbp16, mbp14, cluster
-- No CI/CD pipelines (GitOps only)
+- CI (`validate.yaml`) renders every overlay and validates it against the Kubernetes and CRD schemas; deploys are GitOps only
 - Pre-commit validates secret encryption
 - Apps organized by category: media, productivity, maker, network-system, kube-system, cert-manager, storage, monitoring
