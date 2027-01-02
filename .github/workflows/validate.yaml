@@ -27,15 +27,25 @@ jobs:
           set -euo pipefail
           # Flux-managed manifests are excluded from Renovate scanning,
           # so we don't render them here either.
-          overlays=$(find apps/production apps/staging -type f -name kustomization.yaml | sort)
+          overlays=$(find apps/production apps/staging clusters/homelab/alerts clusters/homelab/configs -type f -name kustomization.yaml | sort)
           if [ -z "$overlays" ]; then
             echo "No overlays found"
             exit 1
           fi
+          mkdir "$RUNNER_TEMP/rendered"
           for k in $overlays; do
             dir=$(dirname "$k")
             echo "::group::$dir"
-            kubectl kustomize "$dir" >/dev/null
+            kubectl kustomize "$dir" >"$RUNNER_TEMP/rendered/${dir//\//_}.yaml"
             echo "OK"
             echo "::endgroup::"
           done
+
+      # Secrets are skipped: SOPS metadata is not in their schema
+      - name: Validate schemas
+        run: |
+          docker run --rm -v "$RUNNER_TEMP/rendered:/rendered:ro" \
+            ghcr.io/yannh/kubeconform:v0.8.0 -strict -summary -skip Secret \
+            -schema-location default \
+            -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
+            /rendered
